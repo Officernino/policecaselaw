@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Police Case Law | State-by-state case law for law enforcement</title>
 <meta name="description" content="State-by-state case law libraries for law enforcement. New Jersey is live. Other states are coming soon.">
-<meta name="theme-color" content="#0d0e12">
+<meta name="theme-color" content="#0a1730">
 <style>
-  :root{--bg:#0d0e12; --card:#17181d; --card-hover:#1d1e24; --line:#26272e; --gold:#d4a02a; --gold-dim:#8a6a1e; --text:#f2f2f4; --muted:#9a9ba3}
+  :root{--bg:#0a1730; --card:#10224a; --card-hover:#16295a; --line:#2a3d66; --gold:#d4a02a; --gold-dim:#8a6a1e; --text:#f2f2f4; --muted:#9a9ba3}
   *{margin:0;padding:0;box-sizing:border-box}
   body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
   .wrap{max-width:760px;margin:0 auto;padding:0 20px}
@@ -31,11 +31,11 @@
   footer a{color:var(--muted)}
 </style>
 </head>
-<body>
+<body><div class="scbar" style="display:flex;align-items:center;justify-content:space-between;gap:12px;background:#08122a;border-bottom:4px solid #f2b705;padding:10px 20px"><a href="/" style="display:inline-block;line-height:0"><img src="/assets/logo.png" alt="Street Cop Training" width="84" height="64" style="background:#fff;border-radius:10px;padding:5px 10px;height:64px;width:auto"></a><a class="joinuni" href="https://university.streetcoptraining.com/subscribe" style="background:#f2b705;color:#08122a;font-weight:800;text-decoration:none;border-radius:10px;padding:10px 20px;font-size:14px;text-transform:uppercase;letter-spacing:.04em">Join University</a></div><div class="schero" style="max-width:760px;margin:18px auto 0;padding:0 20px"><img src="/assets/banner.jpg" alt="" style="width:100%;height:auto;max-height:280px;object-fit:cover;border-radius:14px;border:2px solid #f2b705"></div>
 <div class="wrap">
   <header>
     <h1>Police Case Law</h1>
-    <div class="sub">Pick your state. Each state has its own case-law library for law enforcement, built from public court sources.</div>
+    <div class="sub">Pick your state. Each state has its own case-law library for law enforcement, built from public court sources.<p style="margin-top:18px"><a class="joinuni" href="https://university.streetcoptraining.com/subscribe" style="background:#f2b705;color:#08122a;font-weight:800;text-decoration:none;border-radius:10px;display:inline-block;padding:13px 30px;font-size:16px">Join University</a></p></div>
   </header>
   <input class="filter" id="f" type="search" placeholder="Find your state" aria-label="Find your state">
   <div class="grid" id="g">
@@ -94,11 +94,11 @@
   <div class="disclaimer">
     Reference only. Not legal advice. Only New Jersey is available today; every other state is marked coming soon and has no library yet. Verify against the current official source before relying on any entry.
   </div>
-  <footer>&copy; 2026</footer>
+  
 </div>
 <script>
 var f=document.getElementById('f'),cs=document.querySelectorAll('.st'),no=document.getElementById('none');
 f.addEventListener('input',function(){var q=f.value.trim().toLowerCase(),n=0;cs.forEach(function(c){var m=c.getAttribute('data-n').indexOf(q)>-1;c.style.display=m?'':'none';if(m)n++});no.style.display=n?'none':'block'});
 </script>
-</body>
+<div class="scfoot" style="background:#08122a;border-top:4px solid #f2b705;color:#fff;text-align:center;padding:18px 12px;font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-top:30px">A Street Cop Training site</div></body>
 </html>
