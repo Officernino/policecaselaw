@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Police Case Law | State-by-state case law for law enforcement</title>
+<meta name="description" content="State-by-state case law libraries for law enforcement. New Jersey is live. Other states are coming soon.">
+<meta name="theme-color" content="#0d0e12">
+<style>
+  :root{--bg:#0d0e12; --card:#17181d; --card-hover:#1d1e24; --line:#26272e; --gold:#d4a02a; --gold-dim:#8a6a1e; --text:#f2f2f4; --muted:#9a9ba3}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+  header{padding:56px 0 22px}
+  .kicker{color:var(--gold);font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:600}
+  h1{font-size:36px;font-weight:800;letter-spacing:-.02em;margin:10px 0 8px}
+  .sub{color:var(--muted);font-size:16px}
+  .filter{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--text);font-size:16px;margin:18px 0 14px}
+  .filter:focus{outline:none;border-color:var(--gold-dim)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+  .st{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--text)}
+  .st.live{border-color:var(--gold-dim)}
+  .st.live:hover{background:var(--card-hover)}
+  .st.soon{opacity:.72}
+  .nm{font-weight:600;font-size:15px}
+  .pill{border:1px solid var(--gold-dim);color:var(--gold);border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:600;white-space:nowrap}
+  .pill.gray{border-color:var(--line);color:var(--muted)}
+  .none{display:none;color:var(--muted);padding:14px 0}
+  .disclaimer{border-top:1px solid var(--line);margin-top:34px;padding:22px 0 10px;color:var(--muted);font-size:12.5px}
+  footer{padding:26px 0 44px;color:var(--muted);font-size:12.5px;text-align:center}
+  footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Street Cop University</div>
+    <h1>Police Case Law</h1>
+    <div class="sub">Pick your state. Each state has its own case-law library for law enforcement, built from public court sources.</div>
+  </header>
+  <input class="filter" id="f" type="search" placeholder="Find your state" aria-label="Find your state">
+  <div class="grid" id="g">
+<div class="st soon" data-n="alabama"><span class="nm">Alabama</span><span class="pill gray">Coming soon</span></div>
+<div class="st soon" data-n="alaska"><span class="nm">Alaska</span><span class="pill gray">Coming soon</span></div>
+<div class="st soon" data-n="arizona"><span class="nm">Arizona</span><span class="pill gray">Coming soon</span></div>
+<div class="st soon" data-n="arkansas"><span class="nm">Arkansas</span><span class="pill gray">Coming soon</span></div>
+<div class="st soon" data-n="california"><span class="nm">California</span><span class="pill gray">Coming soon</span></div>
+<div class="st soon" data-n="colorado"><span class="nm">Colorado</span><span class="pill gray">Coming soon</span></div>
+<div class="st soon" data-n="connecticut"><span class="nm">Connecticut</span><span class="pill gray">Coming soon</span></div>
+<div class="st soon" data-n="delaware"><span class="nm">Delaware</span><span class="pill gray">Coming soon</span></div>
+<div class="st soon" data-n="florida"><span class="nm">Florida</span><span class="pill gray">Coming soon</span></div>
+<div class="st soon" data-n="georgia"><span class="nm">Georgia</span><span class="pill gray">Coming soon</span></div>
+<div class="st soon" data-n="hawaii"><span class="nm">Hawaii</span><span class="pill gray">Coming soon</span></div>
+<div class="st soon" data-n="idaho"><span class="nm">Idaho</span><span class="pill gray">Coming soon</span></div>
+<div class="st soon" data-n="illinois"><span class="nm">Illinois</span><span class="pill gray">Coming soon</span></div>
+<div class="st soon" data-n="indiana"><span class="nm">Indiana</span><span class="pill gray">Coming soon</span></div>
+<div class="st soon" data-n="iowa"><span class="nm">Iowa</span><span class="pill gray">Coming soon</span></div>
+<div class="st soon" data-n="kansas"><span class="nm">Kansas</span><span class="pill gray">Coming soon</span></div>
+<div class="st soon" data-n="kentucky"><span class="nm">Kentucky</span><span class="pill gray">Coming soon</span></div>
+<div class="st soon" data-n="louisiana"><span class="nm">Louisiana</span><span class="pill gray">Coming soon</span></div>
+<div class="st soon" data-n="maine"><span class="nm">Maine</span><span class="pill gray">Coming soon</span></div>
+<div class="st soon" data-n="maryland"><span class="nm">Maryland</span><span class="pill gray">Coming soon</span></div>
+<div class="st soon" data-n="massachusetts"><span class="nm">Massachusetts</span><span class="pill gray">Coming soon</span></div>
+<div class="st soon" data-n="michigan"><span class="nm">Michigan</span><span class="pill gray">Coming soon</span></div>
+<div class="st soon" data-n="minnesota"><span class="nm">Minnesota</span><span class="pill gray">Coming soon</span></div>
+<div class="st soon" data-n="mississippi"><span class="nm">Mississippi</span><span class="pill gray">Coming soon</span></div>
+<div class="st soon" data-n="missouri"><span class="nm">Missouri</span><span class="pill gray">Coming soon</span></div>
+<div class="st soon" data-n="montana"><span class="nm">Montana</span><span class="pill gray">Coming soon</span></div>
+<div class="st soon" data-n="nebraska"><span class="nm">Nebraska</span><span class="pill gray">Coming soon</span></div>
+<div class="st soon" data-n="nevada"><span class="nm">Nevada</span><span class="pill gray">Coming soon</span></div>
+<div class="st soon" data-n="new hampshire"><span class="nm">New Hampshire</span><span class="pill gray">Coming soon</span></div>
+<a class="st live" href="https://njcaselaw.com" data-n="new jersey"><span class="nm">New Jersey</span><span class="pill">Live</span></a>
+<div class="st soon" data-n="new mexico"><span class="nm">New Mexico</span><span class="pill gray">Coming soon</span></div>
+<div class="st soon" data-n="new york"><span class="nm">New York</span><span class="pill gray">Coming soon</span></div>
+<div class="st soon" data-n="north carolina"><span class="nm">North Carolina</span><span class="pill gray">Coming soon</span></div>
+<div class="st soon" data-n="north dakota"><span class="nm">North Dakota</span><span class="pill gray">Coming soon</span></div>
+<div class="st soon" data-n="ohio"><span class="nm">Ohio</span><span class="pill gray">Coming soon</span></div>
+<div class="st soon" data-n="oklahoma"><span class="nm">Oklahoma</span><span class="pill gray">Coming soon</span></div>
+<div class="st soon" data-n="oregon"><span class="nm">Oregon</span><span class="pill gray">Coming soon</span></div>
+<div class="st soon" data-n="pennsylvania"><span class="nm">Pennsylvania</span><span class="pill gray">Coming soon</span></div>
+<div class="st soon" data-n="rhode island"><span class="nm">Rhode Island</span><span class="pill gray">Coming soon</span></div>
+<div class="st soon" data-n="south carolina"><span class="nm">South Carolina</span><span class="pill gray">Coming soon</span></div>
+<div class="st soon" data-n="south dakota"><span class="nm">South Dakota</span><span class="pill gray">Coming soon</span></div>
+<div class="st soon" data-n="tennessee"><span class="nm">Tennessee</span><span class="pill gray">Coming soon</span></div>
+<div class="st soon" data-n="texas"><span class="nm">Texas</span><span class="pill gray">Coming soon</span></div>
+<div class="st soon" data-n="utah"><span class="nm">Utah</span><span class="pill gray">Coming soon</span></div>
+<div class="st soon" data-n="vermont"><span class="nm">Vermont</span><span class="pill gray">Coming soon</span></div>
+<div class="st soon" data-n="virginia"><span class="nm">Virginia</span><span class="pill gray">Coming soon</span></div>
+<div class="st soon" data-n="washington"><span class="nm">Washington</span><span class="pill gray">Coming soon</span></div>
+<div class="st soon" data-n="west virginia"><span class="nm">West Virginia</span><span class="pill gray">Coming soon</span></div>
+<div class="st soon" data-n="wisconsin"><span class="nm">Wisconsin</span><span class="pill gray">Coming soon</span></div>
+<div class="st soon" data-n="wyoming"><span class="nm">Wyoming</span><span class="pill gray">Coming soon</span></div>
+  </div>
+  <div class="none" id="none">No state matches that.</div>
+  <div class="disclaimer">
+    Reference only. Not legal advice. Only New Jersey is available today; every other state is marked coming soon and has no library yet. Verify against the current official source before relying on any entry.
+  </div>
+  <footer>&copy; 2026 Street Cop Training &middot; <a href="https://streetcop.com">streetcop.com</a></footer>
+</div>
+<script>
+var f=document.getElementById('f'),cs=document.querySelectorAll('.st'),no=document.getElementById('none');
+f.addEventListener('input',function(){var q=f.value.trim().toLowerCase(),n=0;cs.forEach(function(c){var m=c.getAttribute('data-n').indexOf(q)>-1;c.style.display=m?'':'none';if(m)n++});no.style.display=n?'none':'block'});
+</script>
+</body>
+</html>
