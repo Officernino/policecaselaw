@@ -38,13 +38,23 @@ Court opinions inside a state library. Structure:
 2. Assemble a content directory (contract below).
 3. Run: `python3 generate.py CONTENT_DIR REPO_DIR --patch-hub`
    (omit `--patch-hub` until the state is ready to go live)
-4. Build search: pagefind 1.6.0, run against a temp dir containing ONLY the
-   state directory so index URLs are right:
+4. Build search: pagefind 1.6.0. CRITICAL (fixed Dec 9 after TN found the
+   doubling bug): index the state directory CONTENTS as the site root, not a
+   parent dir containing the state dir - pagefind records URLs relative to
+   --site, and the state search page already lives under /<code>/, so a
+   parent-dir build yields /xx/opinions/... which the UI resolves to the
+   doubled, 404-ing /xx/xx/opinions/... Wipe the old output first (pagefind
+   does not clean it, and stale fragments linger):
    ```
-   mkdir -p /tmp/sd && rm -rf /tmp/sd/xx && cp -r REPO_DIR/xx /tmp/sd/xx
+   rm -rf /tmp/sd REPO_DIR/xx/pagefind && mkdir -p /tmp/sd
+   cp -r REPO_DIR/xx/* /tmp/sd/ && rm -rf /tmp/sd/pagefind
    npx pagefind@1.6.0 --site /tmp/sd --output-path REPO_DIR/xx/pagefind
    ```
-   The shared header/footer carry `data-pagefind-ignore` already.
+   Verify before pushing: decompress any fragment
+   (`python3 -c "import gzip; print(gzip.open(F,'rb').read())"`) and confirm
+   its "url" has NO state prefix (e.g. /opinions/0001.html, not
+   /xx/opinions/0001.html). The shared header/footer carry
+   `data-pagefind-ignore` already.
 5. Commit and push (see Push process). Commit author:
    `Street Cop University <streetcoptraining@gmail.com>`
 
