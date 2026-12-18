@@ -35,6 +35,19 @@ h1{font-size:26px;font-weight:800;margin:8px 0 4px}
 <script>
 window.addEventListener('DOMContentLoaded', () => {
   const ui = new PagefindUI({ element: "#search", showSubResults: true, showImages: false });
+  const results = document.querySelector('#search');
+  const showStatus = () => {
+    for (const link of results.querySelectorAll('.pagefind-ui__result-link')) {
+      if (new URL(link.href).pathname !== '/ca/opinions/0000.html' || new URL(link.href).hash || link.parentElement.querySelector('[data-entry-treatment]')) continue;
+      const status = document.createElement('span');
+      status.dataset.entryTreatment = 'historical_only';
+      status.textContent = 'Historical only: old warrant rule displaced';
+      status.style.cssText = 'display:block;color:#e8b946;font-size:13px;font-weight:650';
+      link.after(status);
+    }
+  };
+  new MutationObserver(showStatus).observe(results, { childList: true, subtree: true });
+  showStatus();
   const q = new URLSearchParams(location.search).get('q');
   if (q) ui.triggerSearch(q);
 });
