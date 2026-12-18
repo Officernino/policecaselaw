@@ -76,6 +76,21 @@ window.addEventListener('DOMContentLoaded', () => {
   };
   new MutationObserver(showFocusedTreatment).observe(focusedResults, {childList:true, subtree:true});
   showFocusedTreatment();
+    const additionalTreatmentRows = {"/ca/opinions/0148.html": ["DUI blood draws: arrest rule depends on legal basis", "issue_limited"]};
+  const additionalFocusedResults = document.querySelector('#search');
+  const showAdditionalFocusedTreatment = () => {
+    for (const link of additionalFocusedResults.querySelectorAll('.pagefind-ui__result-link')) {
+      const url = new URL(link.href), notice = additionalTreatmentRows[url.pathname];
+      if (!notice || url.hash || link.nextElementSibling?.hasAttribute('data-focused-treatment')) continue;
+      const badge = document.createElement('span');
+      badge.dataset.focusedTreatment = notice[1];
+      badge.textContent = notice[0];
+      badge.style.cssText = 'display:block;color:#e8b946;font-size:13px;font-weight:650';
+      link.after(badge);
+    }
+  };
+  new MutationObserver(showAdditionalFocusedTreatment).observe(additionalFocusedResults, {childList:true, subtree:true});
+  showAdditionalFocusedTreatment();
   const q = new URLSearchParams(location.search).get('q');
   if (q) ui.triggerSearch(q);
 });
