@@ -91,6 +91,21 @@ window.addEventListener('DOMContentLoaded', () => {
   };
   new MutationObserver(showAdditionalFocusedTreatment).observe(additionalFocusedResults, {childList:true, subtree:true});
   showAdditionalFocusedTreatment();
+    const juvenileVehicleTreatmentRows = {"/ca/opinions/0005.html": ["Juvenile detention: separate filing, hearing and probable-cause clocks", "issue_limited"], "/ca/opinions/0074.html": ["Later authority: two different rules for vehicle searches", "issue_limited"]};
+  const juvenileVehicleResults = document.querySelector('#search');
+  const showJuvenileVehicleTreatment = () => {
+    for (const link of juvenileVehicleResults.querySelectorAll('.pagefind-ui__result-link')) {
+      const url = new URL(link.href), notice = juvenileVehicleTreatmentRows[url.pathname];
+      if (!notice || url.hash || link.nextElementSibling?.hasAttribute('data-focused-treatment')) continue;
+      const badge = document.createElement('span');
+      badge.dataset.focusedTreatment = notice[1];
+      badge.textContent = notice[0];
+      badge.style.cssText = 'display:block;color:#e8b946;font-size:13px;font-weight:650';
+      link.after(badge);
+    }
+  };
+  new MutationObserver(showJuvenileVehicleTreatment).observe(juvenileVehicleResults, {childList:true, subtree:true});
+  showJuvenileVehicleTreatment();
   const q = new URLSearchParams(location.search).get('q');
   if (q) ui.triggerSearch(q);
 });
