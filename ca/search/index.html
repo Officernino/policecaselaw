@@ -48,6 +48,19 @@ window.addEventListener('DOMContentLoaded', () => {
   };
   new MutationObserver(showStatus).observe(results, { childList: true, subtree: true });
   showStatus();
+  const wimberlyResults = document.querySelector('#search');
+  const showWimberlyStatus = () => {
+    for (const link of wimberlyResults.querySelectorAll('.pagefind-ui__result-link')) {
+      if (new URL(link.href).pathname !== '/ca/opinions/0217.html' || new URL(link.href).hash || link.parentElement.querySelector('[data-entry-treatment]')) continue;
+      const status = document.createElement('span');
+      status.dataset.entryTreatment = 'issue_limited';
+      status.textContent = 'Later authority: pre-legalization cannabis rule limited';
+      status.style.cssText = 'display:block;color:#e8b946;font-size:13px;font-weight:650';
+      link.after(status);
+    }
+  };
+  new MutationObserver(showWimberlyStatus).observe(wimberlyResults, { childList: true, subtree: true });
+  showWimberlyStatus();
   const q = new URLSearchParams(location.search).get('q');
   if (q) ui.triggerSearch(q);
 });
