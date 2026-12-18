@@ -61,6 +61,21 @@ window.addEventListener('DOMContentLoaded', () => {
   };
   new MutationObserver(showWimberlyStatus).observe(wimberlyResults, { childList: true, subtree: true });
   showWimberlyStatus();
+    const approvedTreatmentRows = {"/ca/opinions/0174.html": ["Later authority: warrant-affidavit challenge standard changed", "issue_limited"]};
+  const focusedResults = document.querySelector('#search');
+  const showFocusedTreatment = () => {
+    for (const link of focusedResults.querySelectorAll('.pagefind-ui__result-link')) {
+      const url = new URL(link.href), notice = approvedTreatmentRows[url.pathname];
+      if (!notice || url.hash || link.nextElementSibling?.hasAttribute('data-focused-treatment')) continue;
+      const badge = document.createElement('span');
+      badge.dataset.focusedTreatment = notice[1];
+      badge.textContent = notice[0];
+      badge.style.cssText = 'display:block;color:#e8b946;font-size:13px;font-weight:650';
+      link.after(badge);
+    }
+  };
+  new MutationObserver(showFocusedTreatment).observe(focusedResults, {childList:true, subtree:true});
+  showFocusedTreatment();
   const q = new URLSearchParams(location.search).get('q');
   if (q) ui.triggerSearch(q);
 });
