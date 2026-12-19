@@ -21,13 +21,23 @@ h1{font-size:26px;font-weight:800;margin:8px 0 4px}
 .pagefind-ui__result-excerpt mark{color:#d4a02a;background:transparent;font-weight:700}
 .pagefind-ui__result-link{color:#d4a02a}
 .pagefind-ui__message{color:#9a9ba3}
-.pagefind-ui__filter-name{color:#9a9ba3}</style>
+.pagefind-ui__filter-name{color:#9a9ba3}
+/* Exact citation results sit below the search controls and before the regular results. */
+.exact-statute{background:#10224a;border:1px solid #2a3d66;border-radius:10px;padding:12px 14px;margin:12px 0 20px;overflow-wrap:anywhere}
+.exact-statute h2{font-size:16px;margin:0 0 7px;color:var(--gold)}
+.exact-statute ul{margin:0;padding-left:20px}
+.exact-statute li{margin:4px 0}
+.exact-statute a{color:var(--gold);text-decoration:underline}
+.exact-statute small{display:block;margin-top:8px;color:var(--muted)}
+#exact-statute[hidden]{display:none}
+</style>
 </head>
 <body><div class="scbar" data-pagefind-ignore style="display:flex;align-items:center;justify-content:space-between;gap:12px;background:#08122a;border-bottom:4px solid #f2b705;padding:10px 20px"><a href="/" style="display:inline-block;line-height:0"><img src="/assets/logo.png" alt="Street Cop Training" width="84" height="64" style="background:#fff;border-radius:10px;padding:5px 10px;height:64px;width:auto"></a><a class="joinuni" href="https://university.streetcoptraining.com/subscribe" style="background:#f2b705;color:#08122a;font-weight:800;text-decoration:none;border-radius:10px;padding:10px 20px;font-size:14px;text-transform:uppercase;letter-spacing:.04em">Join University</a></div>
 <div class="wrap">
 <a class="home" href="/nc/">&larr; State Law Guides: North Carolina</a>
 <header><h1>Search the library</h1></header>
 <div id="search"></div>
+<section id="exact-statute" class="exact-statute" aria-label="Exact statute matches" aria-live="polite" hidden></section>
 <div class="disc">Reference only. Not legal advice. Results link to official statute text, full opinion texts from public archives, and official AG documents. Verify against the current official source before relying on any entry.</div>
 </div>
 <script src="/nc/pagefind/pagefind-ui.js"></script>
@@ -36,6 +46,61 @@ window.addEventListener('DOMContentLoaded', () => {
   const ui = new PagefindUI({ element: "#search", showSubResults: true, showImages: false });
   const q = new URLSearchParams(location.search).get('q');
   if (q) ui.triggerSearch(q);
+  const search = document.getElementById('search');
+  const input = search.querySelector('input');
+  const panel = document.getElementById('exact-statute');
+  const form = input && input.closest('form');
+  if (!form) return;
+  const positionPanel = () => {
+    const drawer = form.querySelector('.pagefind-ui__drawer');
+    if (panel.parentElement !== form || (drawer && panel.nextElementSibling !== drawer)) {
+      form.insertBefore(panel, drawer);
+    }
+  };
+  positionPanel();
+  new MutationObserver(positionPanel).observe(form, { childList: true });
+  const citation = (s) => /^\s*(?:§\s*|(?:N\.?\s*C\.?\s*)?(?:Gen\.?\s*Stat\.?|G\.?\s*S\.?)\s*§?\s*)?((?:14|15A|20)-\d+[A-Z]*(?:\.\d+[A-Z]*)*)\s*$/i.exec(s)?.[1].toUpperCase();
+  let lookup;
+  let seen;
+  async function exact(value) {
+    const key = citation(value);
+    seen = key;
+    panel.hidden = true;
+    panel.replaceChildren();
+    if (!key) return;
+    try {
+      lookup ||= fetch('/nc/search/statute-anchors.json').then((response) => {
+        if (!response.ok) throw new Error('Statute index unavailable');
+        return response.json();
+      });
+      const data = await lookup;
+      if (seen !== key) return;
+      const rows = data[key];
+      if (!rows?.length) return;
+      const heading = document.createElement('h2');
+      heading.textContent = 'Exact statute match' + (rows.length > 1 ? 'es' : '');
+      const list = document.createElement('ul');
+      for (const [href, label] of rows) {
+        const link = document.createElement('a');
+        link.href = href;
+        link.textContent = '§ ' + key + ' ' + label;
+        const entry = document.createElement('li');
+        entry.append(link);
+        list.append(entry);
+      }
+      const note = document.createElement('small');
+      note.textContent = 'Archived statutory text. Check the current official source and applicable effective date before relying on it.';
+      panel.append(heading, list, note);
+      panel.hidden = false;
+    } catch (error) {
+      lookup = undefined; // The regular Pagefind results remain available.
+    }
+  }
+  search.addEventListener('input', (event) => { if (event.target === input) exact(input.value); });
+  search.addEventListener('click', (event) => {
+    if (event.target.closest('.pagefind-ui__search-clear')) window.setTimeout(() => exact(input.value), 0);
+  });
+  exact(q || input.value);
 });
 </script>
 <div class="scfoot" data-pagefind-ignore style="background:#08122a;border-top:4px solid #f2b705;color:#fff;text-align:center;padding:18px 12px;font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-top:30px">A Street Cop Training site</div></body>
