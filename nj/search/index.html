@@ -35,7 +35,7 @@ h1{font-size:26px;font-weight:800;margin:8px 0 4px}
 <script src="/nj/pagefind/pagefind-ui.js"></script>
 <script>
 window.addEventListener('DOMContentLoaded', () => {
-  const ui = new PagefindUI({ element: "#search", showSubResults: true, showImages: false });
+  const ui = new PagefindUI({ element: "#search", showSubResults: true, showImages: false, processResult: function(result) { if (result.url && result.url.includes("opinions/0913.html")) { const notice = "Excerpt withheld pending index rebuild. Open the case page and verify applicable law and later treatment."; result.excerpt = notice; (result.sub_results || []).forEach(function(sub) { sub.excerpt = notice; }); } return result; } });
   const q = new URLSearchParams(location.search).get('q');
   if (q) ui.triggerSearch(q);
 });
