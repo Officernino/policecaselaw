@@ -53,13 +53,13 @@ SCFOOT = ('<div class="scfoot" data-pagefind-ignore style="background:#08122a;bo
 SUMMARY_LABEL = "Summary prepared for reference only, not legal advice, read the full opinion below"
 OPINION_ARCHIVE_NOTE = ("Full opinion text from a public archive. Historical source text; "
  "no citator or subsequent-treatment review. Not a certified reporter copy.")
-LANDING_DISCLAIMER = ("Reference only. Not legal advice. Statute text is the official unannotated text "
- "published by the state legislature; opinions are reproduced from public archives and have not been "
- "checked for subsequent treatment; AG documents carry their official status labels. Verify against "
- "the current official source before relying on any entry.")
-SEARCH_DISCLAIMER = ("Reference only. Not legal advice. Results link to official statute text, full "
- "opinion texts from public archives, and official AG documents. Verify against the current official "
- "source before relying on any entry.")
+LANDING_DISCLAIMER = ("Reference only. Not legal advice. Statute text is provided for reference; "
+ "it may be incomplete or outdated. Opinions are reproduced from public archives and have not been "
+ "checked for subsequent treatment; AG documents carry their official status labels. Verify current law, effective dates and later treatment against "
+ "authoritative sources before relying on any entry.")
+SEARCH_DISCLAIMER = ("Reference only. Not legal advice. Results link to statute snapshots, full "
+ "opinion texts from public archives, and official AG documents. Verify current law, effective dates and later treatment against authoritative "
+ "sources before relying on any entry.")
 
 TOPICS = [
     ("warrants", "Search Warrants", ["warrant", "search"]),
@@ -206,7 +206,7 @@ def build(content_dir, repo_dir, patch_hub=False):
             page_head(f'{esc(sset["title"])} | {code.upper()} Case Law Reference', CSS_STANDARD) + SCBAR +
             '<div class="wrap">' + home_link(code, name) +
             f'<header data-pagefind-ignore><h1>{esc(sset["title"])}</h1><div class="crumb">{len(all_secs)} sections '
-            f'&middot; official unannotated text, {esc(man.get("currency",""))}</div></header>\n'
+            f'&middot; Statute snapshot, {esc(man.get("currency",""))}</div></header>\n'
             f'<ol class="list">{items}</ol>\n</div>' + SCFOOT + '</body>\n</html>\n')
         stat_counts.append((sset, len(all_secs)))
 
@@ -269,7 +269,7 @@ def build(content_dir, repo_dir, patch_hub=False):
     for sset, n in stat_counts:
         cards.append(f'<a class="card" href="/{code}/{sset["dir"]}/">\n'
                      f'<h2>{esc(sset["card_h2"])}</h2>\n<p>{esc(sset["card_p"])}</p>\n'
-                     f'<div class="tags"><span class="pill">{n} statutes</span><span class="pill gray">Official text</span></div>\n</a>')
+                     f'<div class="tags"><span class="pill">{n} statutes</span><span class="pill gray">Statute snapshot</span></div>\n</a>')
     if ops:
         op_card_p = man.get("opinions_card_p") or f'{esc(name)} and federal opinions, full text from public archives'
         cards.append(f'<a class="card" href="/{code}/opinions/">\n<h2>Case Law Library</h2>\n'
