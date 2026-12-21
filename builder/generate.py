@@ -277,7 +277,7 @@ def build(content_dir, repo_dir, patch_hub=False):
                      f'<div class="tags"><span class="pill">{len(ops)} opinions</span><span class="pill gray">Full text</span></div>\n</a>')
     if code != "scotus":
         cards.append('<a class="card" href="/scotus/">\n<h2>U.S. Supreme Court</h2>\n'
-                     '<p>The landmark SCOTUS rulings every officer works under - full text with plain-English summaries</p>\n'
+                     '<p>Selected Supreme Court rulings, including historic decisions, with full text and plain-English summaries. Verify current law and later treatment.</p>\n'
                      '<div class="tags"><span class="pill">Shared library</span><span class="pill gray">Full text + summaries</span></div>\n</a>')
     if topic_rows:
         cards.append(f'<a class="card" href="/{code}/topics/">\n<h2>Browse Cases by Topic</h2>\n'
